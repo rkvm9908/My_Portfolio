@@ -27,7 +27,7 @@ function Hero() {
                 <a href="#projects">
                   <Button className="custom-btn">View Projects</Button>
                 </a>
-
+                {/*Download resume*/}
                 <a href={resumeFile} download="MATHUPRASANTH_R_K_RESUME.pdf">
                   <Button className="resume-btn">Download Resume</Button>
                 </a>
