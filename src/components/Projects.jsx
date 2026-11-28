@@ -1,142 +1,86 @@
-import { Container, Row, Col, Card, Button, Badge } from "react-bootstrap";
-import { FaGithub, FaExternalLinkAlt,FaArrowRight } from "react-icons/fa";
-
+import { useRef } from "react";
+import { FiGithub, FiExternalLink } from "react-icons/fi";
+import { projects } from "../data/projects";
+import { profile } from "../data/profile";
 import "../styles/project.css";
 
-import electric_vc from "../assets/images/electric_vc.jpg";
-import joboffer from "../assets/images/joboffer.png";
-import kovaiworks from "../assets/images/kovaiworks.jpg";
-const VIEW_ALL_URL = "https://showcase-bay-nine.vercel.app";
-const projects = [
-  {
-    title: "Electric Vehicle (EV) Charging Station Management System",
+function ProjectCard({ project, index }) {
+  const ref = useRef(null);
 
-    image: electric_vc,
+  const onMove = (e) => {
+    if (e.pointerType !== "mouse" || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    const s = ref.current.style;
+    s.setProperty("--ry", `${(x - 0.5) * 8}deg`);
+    s.setProperty("--rx", `${(0.5 - y) * 8}deg`);
+    s.setProperty("--mx", `${x * 100}%`);
+    s.setProperty("--my", `${y * 100}%`);
+  };
 
-    description:
-      "A smart, centralized digital platform for managing and accessing EV charging stations — built to solve real-time monitoring, slot allocation, and booking inefficiencies in traditional charging systems.",
+  const onLeave = () => {
+    if (!ref.current) return;
+    ref.current.style.setProperty("--rx", "0deg");
+    ref.current.style.setProperty("--ry", "0deg");
+  };
 
-    technologies: ["Python", "Flask", "PostgreSQL", "Cloudinary", "Google Maps API", "Vercel"],
-
-    gitHubLink: "https://github.com/rkvm9908/electric-vc-app.git",
-
-    websiteLink: "https://electric-vc-app.vercel.app",
-  },
-  {
-    title: "Fake Job & Scholarship Detector",
-
-    image: joboffer,
-
-    description:
-      "Flask web app that detects fake job and scholarship offers in real-time using an adaptive multi-model ML pipeline with TF-IDF vectorization. Integrated Google Gemini LLM to auto-generate AI-powered explanations and surface critical red flags for flagged results.",
-
-    technologies: ["Python","Flask","TF-IDF","Gemini LLM","scikit-learn"],
-
-    gitHubLink: "https://github.com/rkvm9908/Python_projects/tree/9e49ad831ce7cc55b5b201b33e33b5b49d888d96/Fake%20Scholarship%20or%20Job%20Offer%20Detection",
-  },
-
-  {
-    title: "KovaiWorks real-time hyperlocal gig platform",
-
-    image: kovaiworks,
-
-    description:
-      "KovaiWorks is a real-time hyperlocal gig platform that connects Coimbatore-based industries, factories, and event organisers with daily wage workers. It features OTP authentication, bilingual support, live worker tracking, job requests, real-time chat, and simulated UPI payments, providing a seamless platform for local employment opportunities.",
-
-    technologies: ["Flutter","Firebase","Flutter Maps","Dart","REST API","Cloud Firestore", "geolocator"],
-
-    gitHubLink: "https://github.com/rkvm9908/kovaiworks.git",
-
-    websiteLink: "https://kovaiworks.web.app",
-  },
-];
-
-function Projects() {
   return (
-    <section id="projects" className="projects-section">
-      <Container>
-        <h2 className="section-title">My Projects</h2>
-
-        <Row>
-          {projects.map((project, index) => (
-            <Col lg={4} md={6} key={index} className="mb-4">
-              <Card className="project-card" data-aos="fade-up">
-                <div className="project-image">
-                  {project.image ? (
-                          <img 
-                            src={project.image} 
-                            alt={project.title} 
-                            className="img-fluid project-img-actual" 
-                          />
-                        ) : (
-                          <div className="image-placeholder">No Image Available</div>
-                        )}
-                </div>
-
-                <Card.Body>
-                  <h3>{project.title}</h3>
-
-                  <p>{project.description}</p>
-
-                  <div className="project-technologies">
-                    {project.technologies.map((tech, i) => (
-                      <Badge bg="primary" key={i}>
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-
-                  <div className="project-buttons">
-                    <div>
-                      <a
-                        href={project.gitHubLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Button className="project-btn" >
-                          <FaGithub />
-                          GitHub
-                        </Button>
-                      </a>
-                    </div>
-
-                    {project.websiteLink && (
-                    <div>
-                      <a
-                        href={project.websiteLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Button variant="outline-light" className="project-btn">
-                          <FaExternalLinkAlt />
-                          Demo
-                        </Button>
-                      </a>
-                    </div> )}
-                  </div>
-                </Card.Body>
-              </Card>
-            </Col>
-          ))}
-        </Row>
-      </Container>
-      <div className="vab-wrapper">
-      <a
-        href={VIEW_ALL_URL}
-        target="_blank"
-        rel="noreferrer"
-        className="vab-btn"
-      >
-        <span className="vab-label">View All Projects &amp; Certificates</span>
- 
-        <span className="vab-icon-wrap">
-          <FaArrowRight className="vab-arrow" />
-          <FaExternalLinkAlt className="vab-ext" />
-        </span>
-      </a>
-    </div>
-    </section>
+    <li>
+      <article className="project-card" ref={ref} onPointerMove={onMove} onPointerLeave={onLeave}>
+        <div className="project-media">
+          <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
+          <span className="project-num">{String(index + 1).padStart(2, "0")}</span>
+        </div>
+        <div className="project-body">
+          <h3>{project.title}</h3>
+          <p>{project.description}</p>
+          <ul className="tags" aria-label="Technologies used">
+            {project.tags.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <div className="project-links">
+            {project.github && (
+              <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
+                <FiGithub aria-hidden="true" /> GitHub
+              </a>
+            )}
+            {project.demo && (
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+                <FiExternalLink aria-hidden="true" /> Demo
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    </li>
   );
 }
 
-export default Projects;
+export default function Projects() {
+  return (
+    <section id="projects" className="section section-alt" aria-labelledby="projects-title">
+      <div className="container">
+        <div className="section-head">
+          <span className="eyebrow">Featured projects</span>
+          <h2 id="projects-title" className="section-title">
+            Some of My Recent Work
+          </h2>
+        </div>
+
+        <ul className="project-grid">
+          {projects.map((p, i) => (
+            <ProjectCard key={p.id} project={p} index={i} />
+          ))}
+        </ul>
+
+        <div className="projects-more">
+          <a href={profile.showcaseUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+            View All projects <FiExternalLink aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

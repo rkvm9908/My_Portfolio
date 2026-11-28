@@ -1,21 +1,18 @@
-import React, { useEffect } from 'react';
-import Home from './pages/Home';
-import AOS from "aos";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
 
-
-
-function App() {
-  useEffect(()=>{
-    AOS.init({
-      duration : 1000,
-      once : true
-    });
-  }, [])
+export default function App() {
   return (
-   <>
-   <Home/>
-   </>
-  )
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Header />
+      <main id="main">
+        <Home />
+      </main>
+      <Footer />
+    </>
+  );
 }
-
-export default App

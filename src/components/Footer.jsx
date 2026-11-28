@@ -1,78 +1,36 @@
-import { Container, Row, Col } from "react-bootstrap";
-
-import { FaGithub, FaLinkedin, FaEnvelope, FaBehance } from "react-icons/fa";
-
+import { FiCode, FiGithub, FiLinkedin, FiPhone } from "react-icons/fi";
+import { profile, navLinks } from "../data/profile";
 import "../styles/footer.css";
 
-function Footer() {
+export default function Footer() {
   return (
-    <footer className="footer">
-      <Container>
-        <Row className="align-items-center">
-          <Col lg={6} className="mb-4 mb-lg-0">
-            <div className="footer-content">
-              <h3>
-                Mathuprasanth{" "}<span>R K</span>
-              </h3>
-
-              <p>
-                Python Developer passionate about building modern and
-                user-friendly web applications.
-              </p>
-            </div>
-          </Col>
-
-          <Col lg={6}>
-            <div className="footer-right">
-              <ul className="footer-links">
-                <li>
-                  <a href="#home">Home</a>
-                </li>
-
-                <li>
-                  <a href="#about">About</a>
-                </li>
-
-                <li>
-                  <a href="#skills">Skills</a>
-                </li>
-
-                <li>
-                  <a href="#projects">Projects</a>
-                </li>
-
-                <li>
-                  <a href="#contact">Contact</a>
-                </li>
-              </ul>
-
-              <div className="footer-socials">
-                <a href="https://github.com/rkvm9908">
-                  <FaGithub />
-                </a>
-
-                <a href="https://www.behance.net/RKVM">
-                  <FaBehance />
-                </a>
-
-                <a href="https://www.linkedin.com/in/mathuprasanth-r-k/">
-                  <FaLinkedin />
-                </a>
-
-                <a href="mailto:mathuprasanth9908@gmail.com">
-                  <FaEnvelope />
-                </a>
-              </div>
-            </div>
-          </Col>
-        </Row>
-
-        <div className="footer-bottom">
-          <p>© 2026 Mathuprasanth R K. All Rights Reserved.</p>
+    <footer className="site-footer">
+      <div className="container footer-top">
+        <div className="footer-brand">
+          <a href="#home" className="logo" aria-label="Back to top">
+            <span className="logo-mark" aria-hidden="true"><FiCode /></span>
+            <span>Mathuprasanth <b>RK</b></span>
+          </a>
+          <p>Python Developer building modern, user-friendly web applications.</p>
         </div>
-      </Container>
+
+        <nav aria-label="Footer" className="footer-nav">
+          {navLinks.map((l) => (
+            <a key={l.id} href={`#${l.id}`}>{l.label}</a>
+          ))}
+        </nav>
+
+        <div className="footer-social">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FiGithub /></a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FiLinkedin /></a>
+          <a href={profile.phoneHref} aria-label="Call"><FiPhone /></a>
+        </div>
+      </div>
+
+      <div className="container footer-bottom">
+        <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
+        <p>Built with React & Vite</p>
+      </div>
     </footer>
   );
 }
-
-export default Footer;

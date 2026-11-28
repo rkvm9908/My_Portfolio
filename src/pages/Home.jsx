@@ -1,24 +1,17 @@
-import React from 'react'
-import Navbar from '../components/Header'
-import Hero from '../components/Hero'
-import Footer from '../components/Footer'
-import About from '../components/About'
-import Skills from '../components/Skills'
-import Projects from '../components/Projects'
-import Contact from '../components/Contact'
+import Hero from "../components/Hero";
+import About from "../components/About";
+import Skills from "../components/Skills";
+import Projects from "../components/Projects";
+import Contact from "../components/Contact";
 
-function Home() {
+export default function Home() {
   return (
     <>
-    <Navbar/>
-    <Hero/>
-    <About/>
-    <Skills/>
-    <Projects/>
-    <Contact/>
-    <Footer/>
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <Contact />
     </>
-  )
+  );
 }
-
-export default Home

@@ -1,225 +1,191 @@
-import { useState, useRef, useEffect } from "react";
-import { Container, Row, Col, Form, Button, Card } from "react-bootstrap";
+import { useEffect, useState } from "react";
 import {
-  FaGithub,
-  FaLinkedin,
-  FaPhoneAlt,
-  FaBehance,
-  FaCheckCircle,
-  FaTimesCircle,
-  FaTimes,
-} from "react-icons/fa";
-import emailjs from "@emailjs/browser";
+  FiPhone,
+  FiGithub,
+  FiLinkedin,
+  FiSend,
+  FiCheckCircle,
+  FiAlertCircle,
+  FiX,
+} from "react-icons/fi";
+import { profile } from "../data/profile";
 import "../styles/contact.css";
 
-/* ─── Toast Component ─────────────────────────────────────── */
-function Toast({ toast, onClose }) {
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(onClose, 4000);
-    return () => clearTimeout(t);
-  }, [toast, onClose]);
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-  if (!toast) return null;
-
-  return (
-    <div className={`toast-wrapper ${toast.type}`}>
-      <div className="toast-icon">
-        {toast.type === "success" ? <FaCheckCircle /> : <FaTimesCircle />}
-      </div>
-      <div className="toast-body">
-        <p className="toast-title">{toast.title}</p>
-        <p className="toast-msg">{toast.message}</p>
-      </div>
-      <button className="toast-close" onClick={onClose}>
-        <FaTimes />
-      </button>
-      {/* progress bar */}
-      <div className="toast-progress" />
-    </div>
-  );
+/*
+  Sends the form through the EmailJS REST API.
+  If you already have working send-code from your old Contact.jsx,
+  replace the body of this function with it.
+*/
+async function sendMessage({ name, email, subject, message }) {
+  if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+    throw new Error("NOT_CONFIGURED");
+  }
+  const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service_id: SERVICE_ID,
+      template_id: TEMPLATE_ID,
+      user_id: PUBLIC_KEY,
+      template_params: {
+        from_name: name,
+        from_email: email,
+        subject,
+        message,
+        time: new Date().toLocaleString("en-IN", {
+          dateStyle: "medium",
+          timeStyle: "short",
+          timeZone: "Asia/Kolkata",
+        }),
+      },
+    }),
+  });
+  if (!res.ok) throw new Error("SEND_FAILED");
 }
 
-/* ─── Contact Component ───────────────────────────────────── */
-function Contact() {
-  const form   = useRef();
-  const [toast,    setToast]    = useState(null);
-  const [loading,  setLoading]  = useState(false);
+const initial = { name: "", email: "", subject: "", message: "" };
 
-  const closeToast = () => setToast(null);
+function validate(v) {
+  const e = {};
+  if (v.name.trim().length < 2) e.name = "Enter your name.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) e.email = "Enter a valid email address.";
+  if (v.subject.trim().length < 3) e.subject = "Add a subject.";
+  if (v.message.trim().length < 10) e.message = "Write at least 10 characters.";
+  return e;
+}
 
-  const sendEmail = (e) => {
+export default function Contact() {
+  const [form, setForm] = useState(initial);
+  const [errors, setErrors] = useState({});
+  const [sending, setSending] = useState(false);
+  const [toast, setToast] = useState(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 5000);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  const onChange = (e) => {
+    const { name, value } = e.target;
+    setForm((f) => ({ ...f, [name]: value }));
+    if (errors[name]) setErrors((er) => ({ ...er, [name]: undefined }));
+  };
+
+  const onSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
+    if (sending) return;
+    const v = validate(form);
+    setErrors(v);
+    if (Object.keys(v).length) return;
 
-    /* ── Inject current time so {{time}} works in EmailJS template ── */
-    const timeField = form.current.querySelector('input[name="time"]');
-    const now = new Date();
-    const formatted = now.toLocaleString("en-IN", {
-      day:    "2-digit",
-      month:  "short",
-      year:   "numeric",
-      hour:   "2-digit",
-      minute: "2-digit",
-      hour12: true,
-    });
-    if (timeField) timeField.value = formatted;
-
-    emailjs
-      .sendForm(
-        "service_tlqeztg",
-        "template_kr5v4zi",
-        form.current,
-        "3i971Y-KWOYu1ukth",
-      )
-      .then(() => {
-        setToast({
-          type:    "success",
-          title:   "Message Sent! ✅",
-          message: "Thanks for reaching out. I'll get back to you soon.",
-        });
-        e.target.reset();
-      })
-      .catch(() => {
-        setToast({
-          type:    "error",
-          title:   "Something went wrong ❌",
-          message: "Please try again or email me directly.",
-        });
-      })
-      .finally(() => setLoading(false));
+    setSending(true);
+    try {
+      await sendMessage(form);
+      setForm(initial);
+      setToast({ type: "success", title: "Message sent", msg: "Thanks for reaching out. I will reply soon." });
+    } catch (err) {
+      setToast({
+        type: "error",
+        title: "Message not sent",
+        msg:
+          err.message === "NOT_CONFIGURED"
+            ? "The contact form is not set up yet. Reach me on LinkedIn or by phone."
+            : "Something went wrong. Try again, or reach me on LinkedIn.",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
-    <section id="contact" className="contact-section">
-      {/* Toast */}
-      <Toast toast={toast} onClose={closeToast} />
+    <section id="contact" className="section" aria-labelledby="contact-title">
+      <div className="container contact-grid">
+        <div className="contact-info">
+          <span className="eyebrow">Let’s work together</span>
+          <h2 id="contact-title" className="section-title left">
+            Have a project in mind?
+          </h2>
+          <p className="contact-lead">
+            I’m open to internships, freelance work and full-time opportunities
+            related to Full Stack Development.
+          </p>
 
-      <Container>
-        <h2 className="section-title">Contact Me</h2>
-
-        <Row className="g-4">
-          {/* ── Left: Info ── */}
-          <Col lg={5}>
-            <div className="contact-info" data-aos="fade-right">
-              <h3>Let's Connect</h3>
-              <p>
-                I'm open to internships, freelance work, and full-time
-                opportunities related to Full Stack Development.
-              </p>
-
-              {[
-                {
-                  icon: <FaPhoneAlt />,
-                  label: "Phone",
-                  text: "+91 6380689908",
-                  href: "tel:+916380689908",
-                },
-                {
-                  icon: <FaGithub />,
-                  label: "GitHub",
-                  text: "github.com/rkvm9908",
-                  href: "https://github.com/rkvm9908",
-                },
-                {
-                  icon: <FaBehance />,
-                  label: "Behance",
-                  text: "behance.net/RKVM",
-                  href: "https://www.behance.net/RKVM",
-                },
-                {
-                  icon: <FaLinkedin />,
-                  label: "LinkedIn",
-                  text: "mathuprasanth-r-k",
-                  href: "https://www.linkedin.com/in/mathuprasanth-r-k/",
-                },
-              ].map(({ icon, label, text, href }) => (
-                <Card className="contact-card" key={label}>
-                  <Card.Body>
-                    <div className="contact-icon">{icon}</div>
-                    <div>
-                      <h5>{label}</h5>
-                      {href ? (
-                        <a href={href} target="_blank" rel="noreferrer">
-                          <span>{text}</span>
-                        </a>
-                      ) : (
-                        <span>{text}</span>
-                      )}
-                    </div>
-                  </Card.Body>
-                </Card>
-              ))}
+          <div className="open-card">
+            <span className="pulse" aria-hidden="true" />
+            <div>
+              <strong>Open to opportunities</strong>
+              <span>Python · Flask · Django · Full Stack</span>
             </div>
-          </Col>
+          </div>
 
-          {/* ── Right: Form ── */}
-          <Col lg={7}>
-            <Card className="contact-form-card" data-aos="fade-left">
-              <Card.Body>
-                <Form onSubmit={sendEmail} ref={form}>
+          <ul className="contact-list">
+            <li>
+              <a href={profile.phoneHref}>
+                <span className="icon-box" aria-hidden="true"><FiPhone /></span>
+                <span><b>Phone</b>{profile.phone}</span>
+              </a>
+            </li>
+            <li>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer">
+                <span className="icon-box" aria-hidden="true"><FiGithub /></span>
+                <span><b>GitHub</b>{profile.githubHandle}</span>
+              </a>
+            </li>
+            <li>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                <span className="icon-box" aria-hidden="true"><FiLinkedin /></span>
+                <span><b>LinkedIn</b>{profile.linkedinHandle}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
 
-                  {/* Hidden time field — auto-filled before send */}
-                  <input type="hidden" name="time" />
+        <form className="contact-form" onSubmit={onSubmit} noValidate>
+          <div className="field">
+            <label htmlFor="cf-name">Your name</label>
+            <input id="cf-name" name="name" type="text" autoComplete="name" placeholder="Your name" value={form.name} onChange={onChange} aria-invalid={!!errors.name} />
+            {errors.name && <span className="err">{errors.name}</span>}
+          </div>
+          <div className="field">
+            <label htmlFor="cf-email">Your email</label>
+            <input id="cf-email" name="email" type="email" autoComplete="email" placeholder="Your email" value={form.email} onChange={onChange} aria-invalid={!!errors.email} />
+            {errors.email && <span className="err">{errors.email}</span>}
+          </div>
+          <div className="field">
+            <label htmlFor="cf-subject">Subject</label>
+            <input id="cf-subject" name="subject" type="text" placeholder="Subject" value={form.subject} onChange={onChange} aria-invalid={!!errors.subject} />
+            {errors.subject && <span className="err">{errors.subject}</span>}
+          </div>
+          <div className="field">
+            <label htmlFor="cf-message">Your message</label>
+            <textarea id="cf-message" name="message" rows="5" placeholder="Your message" value={form.message} onChange={onChange} aria-invalid={!!errors.message} />
+            {errors.message && <span className="err">{errors.message}</span>}
+          </div>
+          <button type="submit" className="btn btn-primary" disabled={sending}>
+            {sending ? (<><span className="spinner" aria-hidden="true" /> Sending...</>) : (<>Send message <FiSend aria-hidden="true" /></>)}
+          </button>
+        </form>
+      </div>
 
-                  <Form.Group className="mb-4">
-                    <Form.Control
-                      type="text"
-                      placeholder="Your Name"
-                      name="from_name"
-                      required
-                    />
-                  </Form.Group>
-
-                  <Form.Group className="mb-4">
-                    <Form.Control
-                      type="email"
-                      placeholder="Your Email"
-                      name="from_email"
-                      required
-                    />
-                  </Form.Group>
-
-                  <Form.Group className="mb-4">
-                    <Form.Control
-                      type="text"
-                      placeholder="Subject"
-                      name="subject"
-                      required
-                    />
-                  </Form.Group>
-
-                  <Form.Group className="mb-4">
-                    <Form.Control
-                      as="textarea"
-                      rows={6}
-                      placeholder="Your Message"
-                      name="message"
-                      required
-                    />
-                  </Form.Group>
-
-                  <Button
-                    type="submit"
-                    className="custom-btn"
-                    disabled={loading}
-                  >
-                    {loading ? (
-                      <>
-                        <span className="spinner" /> Sending…
-                      </>
-                    ) : (
-                      "Send Message"
-                    )}
-                  </Button>
-                </Form>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
-      </Container>
+      {toast && (
+        <div className={`toast ${toast.type}`} role="status" aria-live="polite">
+          <span className="toast-icon" aria-hidden="true">
+            {toast.type === "success" ? <FiCheckCircle /> : <FiAlertCircle />}
+          </span>
+          <div>
+            <p className="toast-title">{toast.title}</p>
+            <p className="toast-msg">{toast.msg}</p>
+          </div>
+          <button type="button" className="toast-close" onClick={() => setToast(null)} aria-label="Dismiss notification">
+            <FiX />
+          </button>
+        </div>
+      )}
     </section>
   );
 }
-
-export default Contact;

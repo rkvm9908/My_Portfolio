@@ -1,114 +1,65 @@
-import { Container, Row, Col, Card } from "react-bootstrap";
-import {
-  FaHtml5,
-  FaCss3Alt,
-  FaJs,
-  FaPython,
-  FaJava,
-  FaGitAlt,
-  FaGithub,
-  FaCode,
-  FaFigma,
-} from "react-icons/fa";
-
-import {SiFlask, SiDjango, SiBlender, SiMysql, SiBootstrap } from "react-icons/si";
-
+import { useEffect, useRef, useState } from "react";
+import { skills, extraTools } from "../data/skills";
 import "../styles/skills.css";
 
-const skills = [
-  {
-    title: "HTML5",
-    icon: <FaHtml5 />,
-  },
+export default function Skills() {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(false);
 
-  {
-    title: "CSS3",
-    icon: <FaCss3Alt />,
-  },
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setSeen(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-  {
-    title: "JavaScript",
-    icon: <FaJs />,
-  },
-
-  {
-    title: "Python",
-    icon: <FaPython />,
-  },
-
-  {
-    title: "Flask",
-    icon: <SiFlask />,
-  },
-
-  {
-    title: "Django",
-    icon: <SiDjango />,
-  },
-
-  {
-    title: "Bootstrap",
-    icon: <SiBootstrap />,
-  },
-
-  {
-    title: "Java",
-    icon: <FaJava />,
-  },
-
-  {
-    title: "MySQL",
-    icon: <SiMysql />,
-  },
-
-  {
-    title: "Blender",
-    icon: <SiBlender />,
-  },
-
-  {
-    title: "Figma",
-    icon: <FaFigma />,
-  },
-
-  {
-    title: "Git",
-    icon: <FaGitAlt />,
-  },
-
-  {
-    title: "GitHub",
-    icon: <FaGithub />,
-  },
-
-  {
-    title: "VS Code",
-    icon: <FaCode />,
-  },
-];
-
-function Skills() {
   return (
-    <section id="skills" className="skills-section">
-      <Container>
-        <h2 className="section-title">My Skills</h2>
+    <section id="skills" className="section" aria-labelledby="skills-title">
+      <div className="container">
+        <div className="section-head">
+          <span className="eyebrow">My skills</span>
+          <h2 id="skills-title" className="section-title">
+            Technologies I Use
+          </h2>
+        </div>
 
-        <Row>
-          {skills.map((skill, index) => (
-            <Col lg={3} md={4} sm={6} key={index} className="mb-4">
-              <Card className="skill-card" data-aos="zoom-in">
-                <Card.Body>
-                  <div className="skill-icon">{skill.icon}</div>
-
-                  <h4>{skill.title}</h4>
-                </Card.Body>
-              </Card>
-            </Col>
+        <ul className={`skill-grid${seen ? " in-view" : ""}`} ref={ref}>
+          {skills.map(({ name, Icon, color, level }) => (
+            <li key={name} className="skill">
+              <div className="skill-top">
+                <span className="skill-name">
+                  <Icon style={{ color }} aria-hidden="true" />
+                  {name}
+                </span>
+                <span className="skill-level">{level}%</span>
+              </div>
+              <div
+                className="skill-bar"
+                role="progressbar"
+                aria-label={`${name} proficiency`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={level}
+              >
+                <span style={{ "--w": `${level}%` }} />
+              </div>
+            </li>
           ))}
-        </Row>
-      </Container>
+        </ul>
+
+        <p className="skill-extra">
+          Also working with: {extraTools.join(", ")}
+        </p>
+      </div>
     </section>
   );
 }
-
-export default Skills;

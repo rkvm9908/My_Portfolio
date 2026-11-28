@@ -1,255 +1,59 @@
+.contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 3.5rem; align-items: start; }
+.contact-lead { color: var(--muted); margin: 1rem 0 1.6rem; max-width: 30rem; }
 
-.contact-section {
-
-  background-color: var(--bg-color);
+.open-card {
+  display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; margin-bottom: 1.2rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
 }
+.open-card strong { display: block; font-size: 0.95rem; }
+.open-card span:not(.pulse) { color: var(--muted); font-size: 0.82rem; }
+.pulse { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #34d399; flex-shrink: 0; }
+.pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #34d399; animation: ping 2s ease-out infinite; }
+@keyframes ping { to { transform: scale(3); opacity: 0; } }
 
-
-.contact-info h3 {
-
-  color: var(--primary-color);
-
-  margin-bottom: 20px;
+.contact-list { display: grid; gap: 0.8rem; }
+.contact-list a {
+  display: flex; align-items: center; gap: 1rem; padding: 0.85rem 1rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; transition: 0.3s var(--ease);
 }
+.contact-list a:hover { border-color: rgba(124, 108, 255, 0.55); transform: translateX(4px); }
+.contact-list b { display: block; font-size: 0.92rem; }
+.contact-list a span:last-child { color: var(--muted); font-size: 0.85rem; }
 
-
-
-.contact-info p {
-
-  color: var(--text-light);
-
-  line-height: 1.8;
-
-  margin-bottom: 30px;
+.contact-form { display: grid; gap: 1rem; padding: 1.8rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.field label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.field input, .field textarea {
+  width: 100%; padding: 0.95rem 1rem; font: inherit; font-size: 0.95rem; color: var(--text);
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; resize: vertical;
+  transition: border-color 0.25s, box-shadow 0.25s;
 }
+.field input::placeholder, .field textarea::placeholder { color: #6c6c88; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.2); }
+.field [aria-invalid="true"] { border-color: #f87171; }
+.err { display: block; color: #fca5a5; font-size: 0.8rem; margin-top: 0.35rem; }
+.contact-form .btn { justify-self: start; }
 
+.spinner { width: 14px; height: 14px; border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
-.contact-card {
-
-  background-color: var(--card-bg) !important;
-
-  border: 1px solid var(--border-color) !important;
-
-  border-radius: 15px !important;
-
-  margin-bottom: 20px;
-
-  transition: var(--transition);
+.toast {
+  position: fixed; top: calc(var(--header-h) + 12px); right: 20px; z-index: 200;
+  display: flex; align-items: flex-start; gap: 0.8rem; min-width: 300px; max-width: 380px;
+  padding: 1rem 1.1rem; border-radius: 12px; background: #14142e; border: 1px solid var(--line); border-left: 4px solid;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); animation: toast-in 0.4s var(--ease) both;
 }
+.toast.success { border-left-color: #34d399; } .toast.error { border-left-color: #f87171; }
+.toast-icon { font-size: 1.3rem; margin-top: 2px; }
+.toast.success .toast-icon { color: #34d399; } .toast.error .toast-icon { color: #f87171; }
+.toast-title { font-weight: 600; font-size: 0.92rem; }
+.toast-msg { color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+.toast-close { margin-left: auto; color: var(--muted); font-size: 1rem; }
+.toast-close:hover { color: var(--text); }
+@keyframes toast-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
 
-.contact-card:hover {
-
-  transform: translateY(-5px);
-
-  border-color: var(--primary-color) !important;
-}
-
-
-.contact-card .card-body {
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 20px;
-}
-
-
-.contact-icon {
-
-  width: 50px;
-  height: 50px;
-
-  border-radius: 50%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background-color: var(--primary-color);
-
-  color: white;
-
-  font-size: 1.2rem;
-}
-
-
-.contact-card h5 {
-
-  margin-bottom: 5px;
-
-  color: var(--text-color);
-}
-
-
-
-.contact-card span {
-
-  color: var(--text-light);
-
-  font-size: 0.95rem;
-}
-
-
-.contact-form-card {
-
-  background-color: var(--card-bg) !important;
-
-  border: 1px solid var(--border-color) !important;
-
-  border-radius: 15px !important;
-}
-
-
-.form-control {
-
-  background-color: #0b231d !important;
-
-  border: 1px solid var(--border-color) !important;
-
-  color: white !important;
-
-  padding: 15px !important;
-}
-
-
-.form-control:focus {
-
-  box-shadow: none !important;
-
-  border-color: var(--primary-color) !important;
-
-  background-color: #0f1d1b !important;
-}
-
-
-.form-control::placeholder {
-
-  color: #94a3b8 !important;
-}
-
-/* ═══════════════════════════════════════════════════════════
-   ADD THESE STYLES TO YOUR  styles/contact.css  FILE
-   ═══════════════════════════════════════════════════════════ */
- 
-/* ─── Toast Notification ─────────────────────────────────── */
-.toast-wrapper {
-  position: fixed;
-  top: 24px;
-  right: 24px;
-  z-index: 9999;
-  min-width: 320px;
-  max-width: 400px;
- 
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
- 
-  padding: 18px 20px;
-  border-radius: 14px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
- 
-  background: #ffffff;
-  border-left: 5px solid transparent;
- 
-  animation: slideInRight 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  overflow: hidden;           /* clips the progress bar */
-}
- 
-/* Success vs Error border color */
-.toast-wrapper.success { border-left-color: #10b981; }
-.toast-wrapper.error   { border-left-color: #ef4444; }
- 
-/* Icon */
-.toast-icon {
-  font-size: 1.4rem;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-.toast-wrapper.success .toast-icon { color: #10b981; }
-.toast-wrapper.error   .toast-icon { color: #ef4444; }
- 
-/* Text */
-.toast-body {
-  flex: 1;
-}
- 
-.toast-title {
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: #0f172a;
-  margin: 0 0 3px;
-}
- 
-.toast-msg {
-  font-size: 0.83rem;
-  color: #64748b;
-  margin: 0;
-  line-height: 1.5;
-}
- 
-/* Close button */
-.toast-close {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #94a3b8;
-  font-size: 0.85rem;
-  padding: 2px;
-  margin-top: 2px;
-  transition: color 0.2s;
-  flex-shrink: 0;
-}
-.toast-close:hover { color: #0f172a; }
- 
-/* Auto-dismiss progress bar */
-.toast-progress {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 3px;
-  width: 100%;
-  animation: shrink 4s linear forwards;
-}
-.toast-wrapper.success .toast-progress { background: #10b981; }
-.toast-wrapper.error   .toast-progress { background: #ef4444; }
- 
-/* Send button spinner */
-.custom-btn .spinner {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-  margin-right: 8px;
-  vertical-align: middle;
-}
- 
-/* ─── Keyframes ──────────────────────────────────────────── */
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(60px); }
-  to   { opacity: 1; transform: translateX(0);    }
-}
- 
-@keyframes shrink {
-  from { width: 100%; }
-  to   { width: 0%;   }
-}
- 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
- 
-/* ─── Mobile ─────────────────────────────────────────────── */
-@media (max-width: 576px) {
-  .toast-wrapper {
-    top: auto;
-    bottom: 20px;
-    right: 12px;
-    left: 12px;
-    min-width: unset;
-    max-width: unset;
-  }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+@media (max-width: 560px) {
+  .contact-form { padding: 1.2rem; }
+  .contact-form .btn { justify-self: stretch; }
+  .toast { left: 12px; right: 12px; min-width: 0; max-width: none; top: auto; bottom: 16px; }
 }
