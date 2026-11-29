@@ -1,9 +1,8 @@
 import { useRef } from "react";
-import { FiArrowUpRight, FiDownload, FiGithub, FiLinkedin } from "react-icons/fi";
+import { FiArrowUpRight, FiGithub, FiLinkedin } from "react-icons/fi";
 import { heroTech } from "../data/skills";
 import { profile } from "../data/profile";
 import profilePic from "../assets/images/profile_pic.png";
-import resume from "../assets/resume/MATHUPRASANTH_R_K_RESUME.pdf";
 import "../styles/hero.css";
 
 const codeLines = [
@@ -51,9 +50,6 @@ export default function Hero() {
           <div className="hero-actions">
             <a href="#projects" className="btn btn-primary">
               View My Work <FiArrowUpRight aria-hidden="true" />
-            </a>
-            <a href={resume} download={profile.resumeFileName} className="btn btn-outline">
-              Download CV <FiDownload aria-hidden="true" />
             </a>
           </div>
 

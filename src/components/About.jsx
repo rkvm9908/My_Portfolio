@@ -20,7 +20,7 @@ export default function About() {
             Python Developer & IT Postgraduate
           </h2>
           <p>
-            I am {profile.name}, a passionate Python Developer currently pursuing
+            I am {profile.name}, a passionate Python Developer and completed
             M.Sc Information Technology. I enjoy building modern, responsive and
             user-friendly web applications.
           </p>
