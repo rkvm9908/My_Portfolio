@@ -20,32 +20,52 @@ const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
   If you already have working send-code from your old Contact.jsx,
   replace the body of this function with it.
 */
+
 async function sendMessage({ name, email, subject, message }) {
   if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
     throw new Error("NOT_CONFIGURED");
   }
-  const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      service_id: SERVICE_ID,
-      template_id: TEMPLATE_ID,
-      user_id: PUBLIC_KEY,
-      template_params: {
-        from_name: name,
-        from_email: email,
-        subject,
-        message,
-        time: new Date().toLocaleString("en-IN", {
-          dateStyle: "medium",
-          timeStyle: "short",
-          timeZone: "Asia/Kolkata",
-        }),
+
+  const res = await fetch(
+    "https://api.emailjs.com/api/v1.0/email/send",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
       },
-    }),
-  });
-  if (!res.ok) throw new Error("SEND_FAILED");
+      body: JSON.stringify({
+        service_id: SERVICE_ID,
+        template_id: TEMPLATE_ID,
+        user_id: PUBLIC_KEY,
+        template_params: {
+          from_name: name,
+          from_email: email,
+          subject: subject,
+          message: message,
+          time: new Date().toLocaleString("en-IN", {
+            dateStyle: "medium",
+            timeStyle: "short",
+            timeZone: "Asia/Kolkata",
+          }),
+        },
+      }),
+    }
+  );
+
+  const responseText = await res.text();
+
+  if (!res.ok) {
+    console.error("EmailJS Error:", {
+      status: res.status,
+      response: responseText,
+    });
+
+    throw new Error(responseText || "SEND_FAILED");
+  }
+
+  console.log("EmailJS Success:", responseText);
 }
+
 
 const initial = { name: "", email: "", subject: "", message: "" };
 
