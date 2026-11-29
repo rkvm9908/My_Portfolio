@@ -1,6 +1,5 @@
 import {
   FaPython,
-  FaJava,
   FaGitAlt,
   FaGithub,
   FaHtml5,
@@ -8,7 +7,7 @@ import {
   FaBootstrap,
   FaFigma,
 } from "react-icons/fa";
-import { SiFlask, SiDjango, SiJavascript, SiMysql } from "react-icons/si";
+import { SiFlask, SiFlutter, SiDjango, SiJavascript, SiMysql } from "react-icons/si";
 
 /*
   NOTE: "level" is a self-rating used only for the progress bar.
@@ -22,7 +21,7 @@ export const skills = [
   { name: "HTML5", Icon: FaHtml5, color: "#e34f26", level: 90 },
   { name: "CSS3", Icon: FaCss3Alt, color: "#4d8dff", level: 85 },
   { name: "Bootstrap", Icon: FaBootstrap, color: "#9b7bf2", level: 80 },
-  { name: "Java", Icon: FaJava, color: "#f89820", level: 60 },
+  { name: "Flutter", Icon: SiFlutter, color: "#02569B", level: 50 },
   { name: "MySQL", Icon: SiMysql, color: "#4aa3c9", level: 75 },
   { name: "Git", Icon: FaGitAlt, color: "#f05032", level: 75 },
   { name: "GitHub", Icon: FaGithub, color: "#e5e7eb", level: 80 },
