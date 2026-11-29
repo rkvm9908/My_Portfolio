@@ -29,7 +29,7 @@ export const skills = [
 ];
 
 export const heroTech = skills.filter((s) =>
-  ["Python", "Flask", "Django", "JavaScript", "MySQL", "Git"].includes(s.name)
+  ["Python", "Flask", "Django", "JavaScript", "MySQL", "Git", "Flutter"].includes(s.name)
 );
 
 export const extraTools = ["Blender", "VS Code"];
