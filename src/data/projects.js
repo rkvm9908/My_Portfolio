@@ -26,7 +26,7 @@ export const projects = [
     image: jobImg,
     alt: "Fake Job and Scholarship Detector project preview",
     tags: ["Python", "Flask", "TF-IDF", "Gemini LLM", "scikit-learn"],
-    github: "https://github.com/rkvm9908/Python_projects/tree/9e49ad831ce7cc55b5b201b33e33b5b49d888d96/Fake%20Scholarship%20or%20Job%20Offer%20Detection",
+    github: "https://github.com/rkvm9908/Python_projects/tree/main/Fake%20Scholarship%20or%20Job%20Offer%20Detection",
     demo: "",
   },
   {
