@@ -1,5 +1,5 @@
 import evImg from "../assets/images/electric_vc.jpg";
-import jobImg from "../assets/images/joboffer.png";
+import jobImg from "../assets/images/fos.jpg";
 import kovaiImg from "../assets/images/kovaiworks.jpg";
 
 /*
