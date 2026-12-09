@@ -1,5 +1,5 @@
 import evImg from "../assets/images/electric_vc.jpg";
-import jobImg from "../assets/images/fos.jpg";
+import sentinelImg from "../assets/images/sentinel.jpg";
 import kovaiImg from "../assets/images/kovaiworks.jpg";
 
 /*
@@ -19,15 +19,14 @@ export const projects = [
     demo: "https://electric-vc-app.vercel.app",
   },
   {
-    id: "fake-job-detector",
-    title: "Fake Job & Scholarship Detector",
+    id: "smart-phishing-guard",
+    title: "Smart Phishing Guard – AI-Powered Phishing Detection",
     description:
-      "Flask web app that detects fake job and scholarship offers in real time using an adaptive multi-model ML pipeline with TF-IDF vectorization. Integrates Google Gemini LLM to generate AI-powered explanations and surface critical red flags for flagged results.",
-    image: jobImg,
-    alt: "Fake Job and Scholarship Detector project preview",
-    tags: ["Python", "Flask", "TF-IDF", "Gemini LLM", "scikit-learn"],
-    github: "https://github.com/rkvm9908/Python_projects/tree/main/Fake%20Scholarship%20or%20Job%20Offer%20Detection",
-    demo: "",
+      "Sentinel – Smart Phishing Guard is an AI-powered phishing URL detection system that analyzes website links using Google Gemini AI, identifies potential phishing threats, and provides risk scores with intelligent explanations. Built with React, TypeScript, Python, and Supabase to make browsing safer and smarter.",
+    image: sentinelImg,
+    alt: "Smart Phishing Guard project preview",
+    tags: ["Python", "Flask", "React", "TypeScript", "FastAPI", "Supabase", "TF-IDF", "Gemini AI", "scikit-learn"],
+    demo: "https://sentinel-sable-mu.vercel.app",
   },
   {
     id: "kovaiworks",
