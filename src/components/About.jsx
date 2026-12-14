@@ -1,6 +1,5 @@
 import { FiBookOpen, FiCpu, FiLayers, FiTarget, FiDownload } from "react-icons/fi";
 import { profile } from "../data/profile";
-import resume from "../assets/resume/MATHUPRASANTH_R_K_RESUME.pdf";
 import "../styles/about.css";
 
 const highlights = [
@@ -33,7 +32,7 @@ export default function About() {
             I am continuously learning new technologies and improving my
             problem-solving and development skills.
           </p>
-          <a href={resume} download={profile.resumeFileName} className="btn btn-outline">
+          <a href="/MATHUPRASANTH_R_K_RESUME.pdf" download="MATHUPRASANTH_R_K_RESUME.pdf" className="btn btn-outline">
             Download Resume <FiDownload aria-hidden="true" />
           </a>
         </div>

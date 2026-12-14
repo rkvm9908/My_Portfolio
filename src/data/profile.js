@@ -8,7 +8,6 @@ export const profile = {
   showcaseUrl: "https://showcase-bay-nine.vercel.app/",
   linkedin: "https://www.linkedin.com/in/mathuprasanth-r-k",
   linkedinHandle: "mathuprasanth-r-k",
-  resumeFileName: "Mathuprasanth_R_K_Resume.pdf",
   cv_link: "https://canva.link/qbjfadwxydju6uc",
 };
 
